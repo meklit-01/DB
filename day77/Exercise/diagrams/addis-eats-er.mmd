@@ -1,0 +1,62 @@
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : places
+    RESTAURANTS ||--o{ ORDERS : receives
+    RESTAURANTS ||--o{ MENU_ITEMS : offers
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    MENU_ITEMS ||--o{ ORDER_ITEMS : appears_in
+    ORDERS ||--o| PAYMENTS : has
+    ORDERS ||--o{ ORDER_COURIER_ASSIGNMENTS : assignment_history
+    COURIERS ||--o{ ORDER_COURIER_ASSIGNMENTS : receives
+
+    CUSTOMERS {
+        int id PK
+        string name
+        string phone UK
+        string area
+    }
+    RESTAURANTS {
+        int id PK
+        string name
+        string phone
+        string licence_no UK
+    }
+    MENU_ITEMS {
+        string sku PK
+        int restaurant_id FK
+        string name
+        int unit_santim
+    }
+    ORDERS {
+        int id PK
+        int customer_id FK
+        int restaurant_id FK
+        datetime placed_at
+        string status
+        int total_santim
+    }
+    ORDER_ITEMS {
+        int order_id PK, FK
+        string sku PK, FK
+        int qty
+        int unit_santim
+    }
+    PAYMENTS {
+        int id PK
+        int order_id FK, UK
+        int amount_santim
+        string status
+        datetime paid_at
+    }
+    COURIERS {
+        int id PK
+        string name
+        string phone
+    }
+    ORDER_COURIER_ASSIGNMENTS {
+        int id PK
+        int order_id FK
+        int courier_id FK
+        datetime assigned_at
+        datetime unassigned_at
+        string assignment_status
+    }
