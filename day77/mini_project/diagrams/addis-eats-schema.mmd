@@ -1,0 +1,89 @@
+erDiagram
+    AREAS o|--o{ CUSTOMERS : serves
+    CUSTOMERS ||--o{ ORDERS : places
+    RESTAURANTS ||--o{ ORDERS : receives
+    RESTAURANTS ||--o{ MENU_ITEMS : offers
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    MENU_ITEMS ||--o{ ORDER_ITEMS : appears_in
+    ORDERS ||--o| PAYMENTS : has
+    ORDERS ||--o{ ORDER_COURIER_ASSIGNMENTS : assignment_history
+    COURIERS ||--o{ ORDER_COURIER_ASSIGNMENTS : receives
+    COURIERS o|--o{ COURIERS : manages
+    RESTAURANTS ||--o{ RESTAURANT_PROMOTIONS : participates
+    PROMOTIONS ||--o{ RESTAURANT_PROMOTIONS : includes
+
+    AREAS {
+        int id PK
+        string name UK
+        string code UK
+    }
+    CUSTOMERS {
+        int id PK
+        string name
+        string phone UK
+        int area_id FK
+    }
+    RESTAURANTS {
+        int id PK
+        string name
+        string phone
+        string licence_no UK
+    }
+    MENU_ITEMS {
+        string sku PK
+        int restaurant_id FK
+        string name
+        int unit_santim
+        boolean is_available
+    }
+    ORDERS {
+        int id PK
+        int customer_id FK
+        int restaurant_id FK
+        datetime placed_at
+        string status
+        int total_santim
+    }
+    ORDER_ITEMS {
+        int order_id PK, FK
+        string sku PK, FK
+        int qty
+        int unit_santim
+    }
+    PAYMENTS {
+        int id PK
+        int order_id FK, UK
+        int amount_santim
+        string status
+        datetime paid_at
+    }
+    COURIERS {
+        int id PK
+        string name
+        string phone UK
+        int manager_courier_id FK
+    }
+    ORDER_COURIER_ASSIGNMENTS {
+        int id PK
+        int order_id FK
+        int courier_id FK
+        datetime assigned_at
+        datetime unassigned_at
+        string assignment_status
+    }
+    PROMOTIONS {
+        int id PK
+        string name
+        string discount_type
+        decimal discount_value
+        datetime starts_at
+        datetime ends_at
+    }
+    RESTAURANT_PROMOTIONS {
+        int id PK
+        int restaurant_id FK
+        int promotion_id FK
+        datetime starts_at
+        datetime ends_at
+        boolean is_active
+    }
