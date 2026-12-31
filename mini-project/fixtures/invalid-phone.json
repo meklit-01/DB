@@ -1,0 +1,10 @@
+{
+  "customerPhone": "123456",
+  "area": "Bole",
+  "items": [
+    {
+      "sku": "doro-wat",
+      "qty": 2
+    }
+  ]
+}

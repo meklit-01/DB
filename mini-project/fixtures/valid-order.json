@@ -1,0 +1,15 @@
+{
+  "customerPhone": "+251911234567",
+  "area": "Bole",
+  "note": "Please call before delivery.",
+  "items": [
+    {
+      "sku": "doro-wat",
+      "qty": 2
+    },
+    {
+      "sku": "shiro",
+      "qty": 1
+    }
+  ]
+}
